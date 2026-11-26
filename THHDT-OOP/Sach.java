@@ -1,5 +1,7 @@
 
 import java.time.LocalDate;
+import java.util.Scanner;
+
 
 public class Sach {
     // Yêu cầu 1: Tất cả thuộc tính khai báo private
@@ -8,6 +10,9 @@ public class Sach {
     private String tacGia;
     private int namXuatBan;
     private int soLuong;
+    private String ngayNhap;
+    private double donGia;
+    private String nhaXuatBan;
 
     // Constructor mặc định
     public Sach() {
@@ -64,6 +69,29 @@ public class Sach {
     public int getSoLuong() {
         return soLuong;
     }
+    public String getNgayNhap() {
+    return ngayNhap;
+    }
+
+    public void setNgayNhap(String ngayNhap) {
+    this.ngayNhap = ngayNhap;
+    }
+
+    public double getDonGia() {
+    return donGia;
+    }
+
+    public void setDonGia(double donGia) {
+    this.donGia = donGia;
+    }
+
+    public String getNhaXuatBan() {
+    return nhaXuatBan;
+    }
+
+    public void setNhaXuatBan(String nhaXuatBan) {
+    this.nhaXuatBan = nhaXuatBan;
+}
 
     // Yêu cầu 3: Kiểm tra số lượng không âm (>= 0)
     public void setSoLuong(int soLuong) {
@@ -74,7 +102,31 @@ public class Sach {
         }
     }
 
-    public void hienThiThongTin() {
+   public void nhapThongTinChung(Scanner sc) {
+    System.out.print("Nhap ma sach: ");
+    setMaSach(sc.nextLine());
+
+    System.out.print("Nhap ngay nhap: ");
+    setNgayNhap(sc.nextLine());
+
+    System.out.print("Nhap don gia: ");
+    setDonGia(Double.parseDouble(sc.nextLine()));
+
+    System.out.print("Nhap so luong: ");
+    setSoLuong(Integer.parseInt(sc.nextLine()));
+
+    System.out.print("Nhap nha xuat ban: ");
+    setNhaXuatBan(sc.nextLine());
+    }
+
+    public void hienThiThongTinChung() {
+    System.out.println("Ma sach: " + getMaSach());
+    System.out.println("Ngay nhap: " + getNgayNhap());
+    System.out.println("Don gia: " + getDonGia());
+    System.out.println("So luong: " + getSoLuong());
+    System.out.println("Nha xuat ban: " + getNhaXuatBan());
+    }
+      public void hienThiThongTin() {
         System.out.printf("Mã sách: %-8s | Tiêu đề: %-26s | Tác giả: %-18s | Năm XB: %-5d | Số lượng: %d%n",
                 maSach, tieuDe, tacGia, namXuatBan, soLuong);
     }
