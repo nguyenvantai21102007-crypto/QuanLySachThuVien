@@ -1,7 +1,6 @@
-import java.time.LocalDate;
 import java.util.Scanner;
 
-class SachGiaoKhoa extends Sach {
+public class SachGiaoKhoa extends Sach {
     private String tinhTrang; // "moi" hoặc "cu"
 
     public SachGiaoKhoa() {
@@ -11,15 +10,15 @@ class SachGiaoKhoa extends Sach {
     public SachGiaoKhoa(String maSach, String tieuDe, String tacGia, int namXuatBan, int soLuong,
                         String ngayNhap, double donGia, String nhaXuatBan, String tinhTrang) {
         super(maSach, tieuDe, tacGia, namXuatBan, soLuong, ngayNhap, donGia, nhaXuatBan);
-        this.tinhTrang = tinhTrang;
+        setTinhTrang(tinhTrang);
     }
 
-    public String getTinhTrang() {
-        return tinhTrang;
-    }
-
+    public String getTinhTrang() { return tinhTrang; }
     public void setTinhTrang(String tinhTrang) {
-        this.tinhTrang = tinhTrang;
+        if (tinhTrang == null || tinhTrang.trim().isEmpty()) {
+            throw new IllegalArgumentException("Tinh trang sach khong duoc de trong.");
+        }
+        this.tinhTrang = tinhTrang.trim();
     }
 
     public void nhap(Scanner sc) {
@@ -30,18 +29,35 @@ class SachGiaoKhoa extends Sach {
 
     @Override
     public double tinhThanhTien() {
-        if (tinhTrang != null &&
-                (tinhTrang.equalsIgnoreCase("moi") || tinhTrang.equalsIgnoreCase("mới"))) {
+        if ("moi".equalsIgnoreCase(tinhTrang) || "mới".equalsIgnoreCase(tinhTrang)) {
             return getSoLuong() * getDonGia();
         }
         return getSoLuong() * getDonGia() * 0.5;
     }
 
     @Override
-    public void hienThiThongTin() {
-        super.hienThiThongTin();
-        System.out.printf(" | Ngay nhap: %s | Don gia: %.0f | NXB: %-8s | Tinh trang: %-4s | Thanh tien: %.0f%n",
-                getNgayNhap(), getDonGia(), getNhaXuatBan(), tinhTrang, tinhThanhTien());
+    public String toDataString() {
+        return String.join("|",
+                "SGK",
+                safe(getMaSach()),
+                safe(getTieuDe()),
+                safe(getTacGia()),
+                String.valueOf(getNamXuatBan()),
+                safe(getNgayNhap()),
+                String.valueOf(getDonGia()),
+                String.valueOf(getSoLuong()),
+                safe(getNhaXuatBan()),
+                safe(tinhTrang)
+        );
+    }
+
+    @Override
+    public String toString() {
+        return "[SGK] " + super.toString()
+                + String.format(" | Tinh trang: %s | Thanh tien: %.0f", tinhTrang, tinhThanhTien());
+    }
+
+    private String safe(String s) {
+        return s == null ? "" : s.replace("|", "/");
     }
 }
-

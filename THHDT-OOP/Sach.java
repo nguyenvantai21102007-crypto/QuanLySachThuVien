@@ -1,4 +1,3 @@
-
 import java.time.LocalDate;
 import java.util.Scanner;
 
@@ -31,122 +30,85 @@ public abstract class Sach implements IThanhtien {
         this.nhaXuatBan = nhaXuatBan;
     }
 
-    public String getMaSach() {
-        return maSach;
-    }
+    public String getMaSach() { return maSach; }
+    public void setMaSach(String maSach) { this.maSach = maSach; }
 
-    public void setMaSach(String maSach) {
-        this.maSach = maSach;
-    }
+    public String getTieuDe() { return tieuDe; }
+    public void setTieuDe(String tieuDe) { this.tieuDe = tieuDe; }
 
-    public String getTieuDe() {
-        return tieuDe;
-    }
+    public String getTacGia() { return tacGia; }
+    public void setTacGia(String tacGia) { this.tacGia = tacGia; }
 
-    public void setTieuDe(String tieuDe) {
-        this.tieuDe = tieuDe;
-    }
-
-    public String getTacGia() {
-        return tacGia;
-    }
-
-    public void setTacGia(String tacGia) {
-        this.tacGia = tacGia;
-    }
-
-    public int getNamXuatBan() {
-        return namXuatBan;
-    }
-
+    public int getNamXuatBan() { return namXuatBan; }
     public void setNamXuatBan(int namXuatBan) {
         int currentYear = LocalDate.now().getYear();
-        if (namXuatBan > 0 && namXuatBan <= currentYear) {
-            this.namXuatBan = namXuatBan;
-        } else {
-            System.out.println("Nam xuat ban khong hop le (" + namXuatBan + "). Phai nam trong khoang 1.." + currentYear);
+        if (namXuatBan < 1500 || namXuatBan > currentYear) {
+            throw new IllegalArgumentException(
+                    "Nam xuat ban khong hop le (" + namXuatBan + "). Phai trong khoang 1500.." + currentYear
+            );
         }
+        this.namXuatBan = namXuatBan;
     }
 
-    public int getSoLuong() {
-        return soLuong;
-    }
-
+    public int getSoLuong() { return soLuong; }
     public void setSoLuong(int soLuong) {
-        if (soLuong >= 0) {
-            this.soLuong = soLuong;
-        } else {
-            System.out.println("So luong khong hop le (" + soLuong + "). So luong phai >= 0.");
+        if (soLuong < 0) {
+            throw new IllegalArgumentException("So luong khong duoc am (" + soLuong + ").");
         }
+        this.soLuong = soLuong;
     }
 
-    public String getNgayNhap() {
-        return ngayNhap;
-    }
+    public String getNgayNhap() { return ngayNhap; }
+    public void setNgayNhap(String ngayNhap) { this.ngayNhap = ngayNhap; }
 
-    public void setNgayNhap(String ngayNhap) {
-        this.ngayNhap = ngayNhap;
-    }
-
-    public double getDonGia() {
-        return donGia;
-    }
-
+    public double getDonGia() { return donGia; }
     public void setDonGia(double donGia) {
-        if (donGia >= 0) {
-            this.donGia = donGia;
-        } else {
-            System.out.println("Don gia khong hop le (" + donGia + "). Don gia phai >= 0.");
+        if (donGia < 0) {
+            throw new IllegalArgumentException("Don gia khong duoc am (" + donGia + ").");
         }
+        this.donGia = donGia;
     }
 
-    public String getNhaXuatBan() {
-        return nhaXuatBan;
-    }
-
-    public void setNhaXuatBan(String nhaXuatBan) {
-        this.nhaXuatBan = nhaXuatBan;
-    }
+    public String getNhaXuatBan() { return nhaXuatBan; }
+    public void setNhaXuatBan(String nhaXuatBan) { this.nhaXuatBan = nhaXuatBan; }
 
     public void nhapThongTinChung(Scanner sc) {
         System.out.print("Nhap ma sach: ");
-        setMaSach(sc.nextLine());
+        setMaSach(sc.nextLine().trim());
 
         System.out.print("Nhap tieu de: ");
-        setTieuDe(sc.nextLine());
+        setTieuDe(sc.nextLine().trim());
 
         System.out.print("Nhap tac gia: ");
-        setTacGia(sc.nextLine());
+        setTacGia(sc.nextLine().trim());
 
         System.out.print("Nhap nam xuat ban: ");
-        setNamXuatBan(Integer.parseInt(sc.nextLine()));
+        setNamXuatBan(Integer.parseInt(sc.nextLine().trim()));
 
-        System.out.print("Nhap ngay nhap: ");
-        setNgayNhap(sc.nextLine());
+        System.out.print("Nhap ngay nhap (dd/MM/yyyy): ");
+        setNgayNhap(sc.nextLine().trim());
 
         System.out.print("Nhap don gia: ");
-        setDonGia(Double.parseDouble(sc.nextLine()));
+        setDonGia(Double.parseDouble(sc.nextLine().trim()));
 
         System.out.print("Nhap so luong: ");
-        setSoLuong(Integer.parseInt(sc.nextLine()));
+        setSoLuong(Integer.parseInt(sc.nextLine().trim()));
 
         System.out.print("Nhap nha xuat ban: ");
-        setNhaXuatBan(sc.nextLine());
-    }
-
-    public void hienThiThongTinChung() {
-        System.out.println("Ma sach: " + maSach);
-        System.out.println("Tieu de: " + tieuDe);
-        System.out.println("Tac gia: " + tacGia);
-        System.out.println("Nam XB: " + namXuatBan);
-        System.out.println("Ngay nhap: " + ngayNhap);
-        System.out.println("Don gia: " + donGia);
-        System.out.println("So luong: " + soLuong);
-        System.out.println("Nha xuat ban: " + nhaXuatBan);
+        setNhaXuatBan(sc.nextLine().trim());
     }
 
     public void hienThiThongTin() {
-        System.out.printf("Ma sach: %-8s | Tieu de: %-26s | Tac gia: %-18s | Nam XB: %-5d | So luong: %d%n",
-                maSach, tieuDe, tacGia, namXuatBan, soLuong);
+        System.out.println(this);
+    }
+
+    public abstract String toDataString();
+
+    @Override
+    public String toString() {
+        return String.format(
+                "Ma: %s | Tieu de: %s | Tac gia: %s | Nam XB: %d | Ngay nhap: %s | Don gia: %.0f | SL: %d | NXB: %s",
+                maSach, tieuDe, tacGia, namXuatBan, ngayNhap, donGia, soLuong, nhaXuatBan
+        );
     }
 }
